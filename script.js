@@ -1,14 +1,11 @@
-// Shrink header on scroll
+// Restore the floating header on back/forward navigation too.
 const header = document.querySelector('.site-header');
 
 if (header) {
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
+  const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 16);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('pageshow', updateHeader);
 }
 
 // Contact form handling 
@@ -16,6 +13,10 @@ const form = document.getElementById('contact-form');
 
 if (form) {
   const result = document.getElementById('form-result');
+  const subject = form.elements.namedItem('subject');
+  if (subject && !subject.value && new URLSearchParams(location.search).get('asunto') === 'asesoria-tecnica') {
+    subject.value = 'Asesoría técnica';
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -23,12 +24,12 @@ if (form) {
     // Block submission if the captcha hasn't been completed
     const captchaField = form.querySelector('textarea[name="h-captcha-response"]');
     if (!captchaField || !captchaField.value) {
-      result.textContent = 'Please complete the CAPTCHA before submitting.';
+      result.textContent = 'Complete el CAPTCHA antes de enviar el mensaje.';
       result.className = 'form-result error';
       return;
     }
 
-    result.textContent = 'Sending...';
+    result.textContent = 'Enviando…';
     result.className = 'form-result';
 
     const formData = new FormData(form);
@@ -41,17 +42,17 @@ if (form) {
     })
       .then(async (response) => {
         const data = await response.json();
-        if (response.status === 200) {
-          result.textContent = "Thanks! Your message has been sent.";
+        if (response.ok && data.success) {
+          result.textContent = "Gracias. Hemos recibido su mensaje.";
           result.classList.add('success');
           form.reset();
         } else {
-          result.textContent = data.message || 'Something went wrong. Please try again.';
+          result.textContent = data.message || 'No se pudo enviar el mensaje. Inténtelo de nuevo.';
           result.classList.add('error');
         }
       })
       .catch(() => {
-        result.textContent = 'Something went wrong. Please check your connection and try again.';
+        result.textContent = 'Revise su conexión e intente enviar el mensaje de nuevo.';
         result.classList.add('error');
       });
   });
@@ -90,3 +91,61 @@ let scrollObserver;
 function configureReveals(){scrollObserver?.disconnect();revealTargets.forEach(el=>el.classList.remove('scroll-arrival'));if(motionPreference.matches||!('IntersectionObserver' in window))return;scrollObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){if(entry.target.getBoundingClientRect().top>0&&!entry.target.contains(document.activeElement))entry.target.classList.add('scroll-arrival');scrollObserver.unobserve(entry.target);}});},{threshold:0,rootMargin:'0px 0px -24px 0px'});revealTargets.forEach(el=>scrollObserver.observe(el));}
 configureReveals();motionPreference.addEventListener('change',configureReveals);
 document.addEventListener('focusin',e=>e.target.closest('.scroll-arrival')?.classList.remove('scroll-arrival'));
+
+// Defer the film until the hero is visible. Remember a manual pause across scrolls.
+const heroVideo = document.querySelector('.hero-video');
+const playback = document.querySelector('.hero-playback');
+if (heroVideo && playback && heroVideo.canPlayType('video/mp4')) {
+  const autoPlayAllowed = () => !motionPreference.matches && !navigator.connection?.saveData;
+  let wantsPlayback = autoPlayAllowed();
+  let onScreen = !('IntersectionObserver' in window);
+
+  function updateControl() {
+    const playing = !heroVideo.paused;
+    const label = playing ? 'Pausar video de fondo' : 'Reproducir video de fondo';
+    playback.classList.toggle('playing', playing);
+    playback.setAttribute('aria-label', label);
+    playback.title = label;
+  }
+
+  function syncVideo() {
+    if (!wantsPlayback || !onScreen || document.hidden || heroVideo.error) {
+      if (!heroVideo.paused) heroVideo.pause();
+      return;
+    }
+    if (!heroVideo.src) heroVideo.src = heroVideo.dataset.src;
+    heroVideo.muted = true;
+    heroVideo.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      wantsPlayback = false;
+      updateControl();
+    });
+  }
+
+  heroVideo.addEventListener('play', updateControl);
+  heroVideo.addEventListener('pause', updateControl);
+  heroVideo.addEventListener('playing', () => heroVideo.classList.add('ready'));
+  heroVideo.addEventListener('error', () => {
+    heroVideo.classList.remove('ready');
+    playback.hidden = true;
+  });
+  playback.addEventListener('click', () => {
+    wantsPlayback = heroVideo.paused;
+    syncVideo();
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      syncVideo();
+    });
+    observer.observe(heroVideo);
+  }
+  document.addEventListener('visibilitychange', syncVideo);
+  motionPreference.addEventListener('change', () => {
+    wantsPlayback = autoPlayAllowed();
+    syncVideo();
+  });
+  playback.hidden = false;
+  updateControl();
+  syncVideo();
+}

@@ -33,142 +33,6 @@ body {
     color: var(--text);
 }
 
-/*Contact page*/
-.page-contact h1 {
-    font-size: 2rem;
-    margin-bottom: .5rem;
-}
-
-.page-contact > p {
-    color: var(--muted);
-    margin-bottom: 2rem;
-    max-width: 60ch;
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 2.5rem;
-    align-items: start;
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    background: #fff;
-    padding: 1.75rem;
-    border-radius: 10px;
-}
-
-.contact-form label {
-    font-weight: 600;
-    display: block;
-    margin-bottom: .4rem;
-    font-size: .9rem;
-}
-
-.contact-form .form-row {
-    display: flex;
-    gap: 1rem;
-}
-
-.contact-form .form-row >div {
-    flex: 1;
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: .65rem .75rem;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font: inherit;
-    color: var(--text);
-}
-
-.contact-form textarea {
-    resize: none;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    outline: 2px solid var(--accent);
-    border-color: var(--accent);
-    outline-offset: 1px;
-}
-
-.contact-form button {
-    align-self: flex-start;
-    background-color: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: .7rem 1.5rem;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.contact-info {
-  background: #fff;
-  padding: 1.75rem;
-  border-radius: 10px;
-}
- 
-.contact-info h2 {
-  font-size: 1.05rem;
-  margin-bottom: 0.75rem;
-}
- 
-.contact-info ul {
-  list-style: none;
-  margin-bottom: 1.5rem;
-}
- 
-.contact-info li {
-  margin-bottom: 0.5rem;
-  color: var(--muted);
-}
- 
-.contact-info a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-@media (max-width: 700px) {
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-form .form-row {
-        flex-direction: column;
-        gap: 1.25rem;
-    }
-}
-
-.contact-form textarea {
-  resize: none;
-}
-
-.h-captcha {
-  margin-top: -0.25rem;
-}
-
-.form-result {
-  font-size: 0.9rem;
-  min-height: 1.2em;
-}
-
-.form-result.success {
-  color: #1a7f37;
-}
-
-.form-result.error {
-  color: #c0392b;
-}
-
 /* privacy policy page */
 .page-legal {
   max-width: 800px;
@@ -230,14 +94,14 @@ body {
 .hero-eyebrow {
     font-size: 0.78rem;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
+    text-transform: none;
     color: #a0b4d0;
     margin-bottom: 1.2rem;
     display: block;
 }
 .hero h1 {
     font-size: clamp(2rem, 5vw, 3.6rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.02em;
     margin-bottom: 1.25rem;
@@ -337,7 +201,7 @@ body {
 .icon-strip-item p {
     font-size: 0.78rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.08em;
     color: var(--text, #111);
     margin: 0;
@@ -364,14 +228,14 @@ body {
     display: block;
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.12em;
     color: var(--accent, #0070f3);
     margin-bottom: 0.9rem;
 }
 .split-text h2 {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 1rem;
     color: var(--text, #111);
@@ -405,7 +269,7 @@ body {
 .repair-list-heading { margin-bottom: 3rem; }
 .repair-list-heading h2 {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: #fff;
     margin-bottom: 0.6rem;
@@ -455,14 +319,14 @@ body {
     display: block;
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.12em;
     color: var(--accent, #0070f3);
     margin-bottom: 0.5rem;
 }
 .markets-inner > h2 {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--text, #111);
     margin-bottom: 3.5rem;
@@ -496,7 +360,7 @@ body {
 .market-item span {
     font-size: 0.78rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.06em;
     color: var(--text, #111);
     transition: color 0.2s;
@@ -515,7 +379,7 @@ body {
 .markets-cta-text { flex: 1; min-width: 260px; }
 .markets-cta-text h3 {
     font-size: 1.6rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--text, #111);
     margin-bottom: 0.75rem;
@@ -589,7 +453,7 @@ body {
 .cta-banner-inner { max-width: 640px; margin: 0 auto; }
 .cta-banner h2 {
     font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 1rem;
 }
@@ -631,14 +495,14 @@ body {
     display: block;
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.14em;
     color: #a0b4d0;
     margin-bottom: 1rem;
 }
 .page-hero h1 {
     font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 1.25rem;
     color: #fff;
@@ -667,7 +531,7 @@ body {
 .services-list-label {
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.1em;
     color: var(--muted, #666);
     white-space: nowrap;
@@ -732,14 +596,14 @@ body {
     display: block;
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.12em;
     color: var(--accent, #0070f3);
     margin-bottom: 0.75rem;
 }
 .service-detail-text h2 {
     font-size: clamp(1.5rem, 3vw, 2.1rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--text, #111);
     margin-bottom: 1.1rem;
@@ -822,14 +686,14 @@ body {
     display: block;
     font-size: 0.72rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.18em;
     color: #0070f3;
     margin-bottom: 2rem;
 }
 .ab-hero-heading {
     font-size: clamp(2.8rem, 7vw, 6rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.03em;
     color: #fff;
@@ -863,14 +727,14 @@ body {
 }
 .ab-story-label span {
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #0070f3;
     letter-spacing: 0.1em;
 }
 .ab-story-label p {
     font-size: 0.72rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.14em;
     color: #4a5568;
     margin: 0;
@@ -889,7 +753,7 @@ body {
 }
 .ab-story-content h2 {
     font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
     margin-bottom: 2rem;
@@ -938,14 +802,14 @@ body {
 }
 .ab-stat-num {
     font-size: clamp(2.2rem, 4vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
 }
 .ab-stat-label {
     font-size: 0.75rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.1em;
     color: #4a5568;
 }
@@ -961,7 +825,7 @@ body {
 }
 .ab-why-inner h2 {
     font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
     margin-bottom: 3.5rem;
@@ -993,7 +857,7 @@ body {
 }
 .ab-why-card h3 {
     font-size: 0.92rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #e8e8e8;
     margin-bottom: 0.6rem;
     letter-spacing: -0.01em;
@@ -1017,7 +881,7 @@ body {
 }
 .ab-team-inner h2 {
     font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
     margin-bottom: 3.5rem;
@@ -1055,14 +919,14 @@ body {
 }
 .ab-team-info h3 {
     font-size: 1.05rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #e8e8e8;
     margin-bottom: 0.2rem;
 }
 .ab-team-role {
     font-size: 0.72rem;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.1em;
     color: #0070f3;
     margin-bottom: 0.9rem;
@@ -1085,7 +949,7 @@ body {
 }
 .ab-certs-inner h2 {
     font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
     margin-bottom: 3.5rem;
@@ -1114,7 +978,7 @@ body {
 }
 .ab-cert-card h3 {
     font-size: 0.88rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #e8e8e8;
     margin-bottom: 0.5rem;
     letter-spacing: -0.01em;
@@ -1143,12 +1007,12 @@ body {
 .ab-area-text { flex: 1; min-width: 280px; }
 .ab-area-text h2 {
     font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
     margin-bottom: 1.25rem;
 }
-.ab-area-text p {
+.ab-area-text > p {
     font-size: 0.97rem;
     line-height: 1.85;
     color: #7a8694;
@@ -1209,7 +1073,7 @@ body {
 .ab-cta-inner { max-width: 640px; margin: 0 auto; }
 .ab-cta h2 {
     font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: #fff;
     margin-bottom: 1.25rem;
@@ -1226,11 +1090,11 @@ body {
     color: #0a0f1e;
     padding: 0.9rem 2.5rem;
     border-radius: 4px;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.9rem;
     letter-spacing: 0.04em;
     text-decoration: none;
-    text-transform: uppercase;
+    text-transform: none;
     transition: background-color 0.2s, transform 0.2s;
 }
 .ab-cta-btn:hover {
@@ -1266,15 +1130,3 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
 }
-
-
-
-/* Hover effects */
-.contact-form button:hover {
-    background-color: var(--accent-dark);
-    }
-
-.contact-info a:hover {
-    text-decoration: none;
-    color: var(--accent);
-    }
